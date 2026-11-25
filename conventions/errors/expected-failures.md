@@ -2,7 +2,7 @@
 
 "Payment declined" and "username taken" are ordinary outcomes callers must handle. Put them in the return type as a
 closed set (a sealed type, a sum type, a result enum), where an exhaustive match makes callers handle them. **Bugs and
-infrastructure failures are exceptions** (or panics). Exception: model only the outcomes callers branch on.
+infrastructure failures are exceptions** (or panics). Model only the outcomes callers branch on.
 
 ```
 ChargeResult = Charged(paymentId) | Declined(reason)
@@ -16,3 +16,6 @@ A new outcome is then a compile error at every call site.
 
 Don't overdo it. Wrapping every call in a result type buries the success path, and an error hierarchy nobody catches
 is an [unused abstraction](../design/no-unused-abstractions.md).
+
+Whether a given failure is an outcome or an error is [your call](../../philosophy/judgement.md). Where a failure type
+reconciles the case tastefully, use one. Where you aren't sure, throw.

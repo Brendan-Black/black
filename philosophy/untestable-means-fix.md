@@ -1,7 +1,7 @@
 # If you can't test it, fix it
 
 If the only way to test some code is against something already live (a shared staging database, a colleague's service,
-a third-party sandbox), the problem is the code, not the test. No exception.
+a third-party sandbox), the problem is the code, not the test.
 
 > "If I can't read it, it's wrong." - Linda Streeper (my mother, on my handwriting as a child)
 

@@ -1,7 +1,7 @@
 # Every bug becomes one more test case
 
 You won't think of every edge case. When someone finds the one you missed, **reproducing it should be as quick as
-adding that exact input to a list.** No exception.
+adding that exact input to a list.**
 
 The fixtures, seed data, and pseudos already exist. Add the case, watch it fail, fix the code, and leave the case in
 as a regression test, with a comment saying where it came from:

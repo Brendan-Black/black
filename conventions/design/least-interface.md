@@ -2,7 +2,8 @@
 
 Declare variables, parameters, and injected dependencies as the least type the task needs: the map interface, not the
 hash map; the [role](../../definitions/interface.md) (`EmailSender`), not the worker filling it (`SmtpEmailSender`).
-Exception: you depend on a guarantee only the concrete type gives, such as an insertion-ordered map's iteration order.
+Name the concrete type when you depend on a guarantee only it gives, such as an insertion-ordered map's iteration
+order.
 
 ## Least is not "only what is used"
 

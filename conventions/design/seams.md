@@ -1,8 +1,7 @@
 # Interfaces at seams, not everywhere
 
 "Program to an interface, not an implementation", applied where it pays: interfaces go at the
-[seams](../../definitions/seam.md) of a system, not in front of every class. Everything else is a concrete type. No
-exception.
+[seams](../../definitions/seam.md) of a system, not in front of every class. Everything else is a concrete type.
 
 A type sits at a seam when at least one holds:
 
@@ -12,8 +11,9 @@ A type sits at a seam when at least one holds:
   interface only when a test needs something a real folder can't do, such as a disk that fills up part way.
 - **It is a contract across a module or team boundary.** If someone else compiles against it, the interface is where
   you write down what you promise.
-- **It has, or clearly will have, more than one implementation.** Strategies, policies, pluggable formatters. "Clearly
-  will" means you can name the second implementation.
+- **It has more than one implementation, or is one answer among several.** Strategies, policies, pluggable formatters.
+  An interface with a single implementor is fine when it tells a story with the code: "I can see how someone else
+  would do this differently, but here is my answer."
 
 A service that coordinates two repositories and applies some rules doesn't need a `FooService` and a
 `FooServiceImpl`. Wire the real thing and test the real thing, with pseudos only at the boundaries beneath it. Value

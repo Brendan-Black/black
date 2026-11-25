@@ -1,7 +1,7 @@
 # Make the type say it
 
-Put what you know about a value into its type, so the compiler carries it instead of people's memory. Exception: not
-every value earns a type.
+Put what you know about a value into its type, so the compiler carries it instead of people's memory. Not every value
+earns a type.
 
 A string that must look like a SKU, a field that may be absent, a status from a fixed set, a charge that can be
 declined: each is knowledge. It lives in the type, checked at every use, or in someone's head, checked when they

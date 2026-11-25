@@ -1,7 +1,7 @@
 # Typed strings cost the check, not the wrapper
 
-On a hot path, keep the [typed string](typed-strings.md) and make its check cheap. Exception: for millions of values
-held in memory, store the raw form.
+On a hot path, keep the [typed string](typed-strings.md) and make its check cheap. For millions of values held in
+memory, store the raw form inside one type.
 
 - **Keep the wrapper.** In a managed or compiled runtime, passing a small wrapper around costs close to nothing, so
   hot code is no reason to go back to raw strings.

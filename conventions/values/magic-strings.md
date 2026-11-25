@@ -1,7 +1,8 @@
 # Name magic strings
 
 If a [magic string](../../definitions/magic-string.md) appears more than once, name it: an enum, or a constant.
-Exception: used once, handled in one place, prose, test data (below).
+A string used once needs no name, and neither does a wire value handled in one place. Prose and test data aren't magic
+strings.
 
 `status == "SHIPPED"` in one place and `status = "SHIPED"` in another compiles, runs, and is wrong forever. A typo in
 a literal isn't a compile error, isn't a test failure unless that exact path was tested, and isn't a search hit. With
@@ -40,7 +41,7 @@ The build fails on a string value repeated in a project's non-test code where a 
 argument** (`get("status")`), or where a literal sits beside a constant that already names it. Values only assigned,
 returned, or matched are not reported by default; nor are messages, labels, values with no letter or with whitespace,
 generated code, and literals that sit together in one statement. The full definition, which each language implements,
-is in [magic-strings-check](magic-strings-check.md).
+is in [magic-strings-check](../../reference/magic-strings-check.md).
 
 The settings (levels, whitespace, proximity) can change for a project or any part of it, down to a single module or
 package: code that predates the rule [comes first](../../philosophy/consistency.md). How is in each language's

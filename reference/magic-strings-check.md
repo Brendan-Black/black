@@ -1,9 +1,10 @@
 # The repeated-literal check
 
-**Reference, not a rule.** The definition each language's tooling implements for [magic strings](magic-strings.md):
-it reports a *repeated literal*, the same string value in two literals of one project's non-test code, and lists every
-place it appears. What "project", "constant" and "module" mean in a given language, and the settings, are in that
-language's `guide/values/magic-strings.md` and README.
+**Reference, not a rule.** The definition each language's tooling implements for [magic
+strings](../conventions/values/magic-strings.md): it reports a *repeated literal*, the same string value in two
+literals of one project's non-test code, and lists every place it appears. What "project", "constant" and "module"
+mean in a given language, and the settings, are in that language's `guide/conventions/values/magic-strings.md` and
+README.
 
 ## Matching
 
@@ -53,7 +54,8 @@ These adjust the level:
   report names each such constant, and says it is the fix only if it names the same concept. A constant of another
   concept that shares the spelling (`attributes::DIFF`, the attribute, beside `"diff"` as a command name) still makes
   the literal an error, and the fix is a name of its own, not the other concept's: reaching for the constant the tool
-  points at is the merge [two concepts, one spelling](magic-strings.md#two-concepts-one-spelling) forbids.
+  points at is the merge [two concepts, one
+  spelling](../conventions/values/magic-strings.md#two-concepts-one-spelling) forbids.
 - **The same comparison in three functions: a warning.** A value never passed as an argument but compared or matched
   in three or more functions is the same check written again each time, such as four parsers of
   `"true" | "yes" | "on"`. Write the check once.
@@ -65,7 +67,8 @@ readable.
 
 - **Messages.** Prose, by position: the format string of formatting, printing, logging and panicking calls; the
   message of an error, an exception, or an assertion; the field labels of hand-written debug output
-  ([debug strings](debug-strings.md)). The tool can't read prose for embedded values, so name those yourself.
+  ([debug strings](../conventions/values/debug-strings.md)). The tool can't read prose for embedded values, so name
+  those yourself.
 - **Labels.** A literal passed straight to a parameter of the project's own code that only ever goes into a message:
   `check("JSON", token)`, where `check` puts its first argument in an error and nowhere else. A parameter that is also
   compared, stored or returned, or that goes through another call first (`log(toJson(item))`: a log line can carry
@@ -91,4 +94,5 @@ No check that matches strings can tell apart two concepts that share a spelling.
 command and a count to another, and nothing in the syntax says so. Scoping the check to a file would hide those, and
 also the case that matters most: a producer in one file and its consumer in another. The one-function and
 one-argument rules take most of that noise; a project with a lot of it can widen its proximity or lower its level.
-When a reported value really is two concepts, [name each](magic-strings.md#two-concepts-one-spelling).
+When a reported value really is two concepts, [name
+each](../conventions/values/magic-strings.md#two-concepts-one-spelling).

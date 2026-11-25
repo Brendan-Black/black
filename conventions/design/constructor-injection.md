@@ -1,8 +1,8 @@
 # Pass dependencies in; don't reach for them
 
 Code receives its collaborators from whoever creates or calls it, as constructor arguments or function parameters. It
-never fetches them from a global, a static, a service locator, or the environment. Exception: genuinely optional
-dependencies, which are rare. Most are a default value in disguise.
+never fetches them from a global, a static, a service locator, or the environment. A genuinely optional dependency may
+be left out, but those are rare: most are a default value in disguise.
 
 ```
 OrderShipper(warehouse: Warehouse, clock: Clock)     // built with its collaborators

@@ -2,7 +2,7 @@
 
 Never generate HTML from a type's string form or by concatenation. Render it through an escaping template engine,
 or an explicit, searchable method (`toHtml()`, `render(context)`). SQL and shell: bind parameters and argument lists,
-always. Exception: a fixed HTML template with every slot escaped where it is filled.
+always. A fixed HTML template with every slot escaped where it is filled is fine.
 
 - **Escaping depends on context.** Element text, attributes, URLs, inline script, and CSS each escape differently, and
   a string form takes no argument to say which.

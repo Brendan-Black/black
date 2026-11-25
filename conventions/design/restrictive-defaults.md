@@ -1,6 +1,6 @@
 # Closed, immutable, least-visible by default
 
-Start every type at the most restrictive setting the language offers. Exception: loosen it when a real reason appears.
+Start every type at the most restrictive setting the language offers, and loosen it when something needs it looser.
 
 - **Closed to extension.** A subclass of a class not built for one is coupled to its internals. When something needs
   to extend it, open it up and document what subclasses may rely on.

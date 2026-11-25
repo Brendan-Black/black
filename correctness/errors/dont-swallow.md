@@ -1,7 +1,7 @@
 # Don't swallow errors
 
 Handle an error only if you can do something about it: retry, fall back to something equivalent, or translate it into
-a domain outcome. Otherwise let it propagate. Exception: none beyond those three.
+a domain outcome. Otherwise let it propagate.
 
 ```
 try { return repository.find(id) } catch (any e) { log.warn("lookup failed", e); return null }

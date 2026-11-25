@@ -1,7 +1,7 @@
 # Don't chain interfaces that aren't definitional
 
 Don't bake one layer's concern into another layer's types. The usual way it happens is a [chained
-interface](../../definitions/chained-interface.md). Exception: chain when the child can't stand alone.
+interface](../../definitions/chained-interface.md). Chain only when the child can't stand alone.
 
 `interface User extends CacheableObject` (with `getCacheKey()` narrowed to `UserId`) isn't wrong today; it paints you
 into a corner. A user is not *definitionally* cacheable. Caching is the cache layer's concern, and with it baked into
@@ -10,7 +10,7 @@ without the cache, you split `User` into a `UserConcept` and a leftover `User ex
 and every further concern multiplies the combinations. Better not to play:
 
 ```
-interface User { username() }        // a seam: tests stand in a PseudoUser
+type User { username }               // a plain value type
 userCache: Cache<UserId, User>       // the cache knows about users; users know nothing of the cache
 ```
 

@@ -1,7 +1,7 @@
 # Pseudos are strict and inspectable
 
 A [pseudo](../../definitions/pseudo.md) behaves plausibly, honours the contract, and **fails loudly when the contract
-is violated**. It records what it was asked, for the test to inspect. No exception.
+is violated**. It records what it was asked, for the test to inspect.
 
 Its data may be made up, but it is shaped like the real thing (`SomeRecord([1, 2, 3], "John Smith")`). A stand-in that
 only satisfies the compiler (returning nulls, empty collections, or whatever makes the code run) is not a pseudo. It

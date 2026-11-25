@@ -1,8 +1,8 @@
 # Errors the reader can't trace get a code
 
 User-facing errors come without a stack trace; at odd hours you hear "it's just not working" and nothing more. Write
-errors you can find in the code from whatever the user tells you. Exception: a unique message is enough when the reader
-has the source.
+errors you can find in the code from whatever the user tells you. Where the reader has the source, a unique message is
+enough.
 
 - **Give an error a code when its reader can't trace it or will relay it secondhand** (customers, support staff,
   anyone without the source): "E-9". It survives translation and paraphrase, and people read numbers back accurately.
