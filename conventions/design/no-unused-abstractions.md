@@ -14,4 +14,5 @@ The usual offenders:
 - A config flag or overload no caller passes a different value to.
 - A base class extracted from one subclass.
 
-The second implementation tells you what the abstraction should be. Build it then.
+The second implementation tells you what the abstraction should be. Build it then. Packages go the same way: [the
+second project is the signal](../../philosophy/package-oriented.md).

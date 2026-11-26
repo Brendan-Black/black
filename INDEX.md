@@ -26,6 +26,7 @@ which is often enough.
 | Follow the code you are in | Working in existing code | The local way breaks a correctness rule | [philosophy/consistency](philosophy/consistency.md) |
 | Make the type say it | You know something about a value that its type doesn't say | The value doesn't earn a type | [philosophy/make-the-type-say-it](philosophy/make-the-type-say-it.md) |
 | Error-Oriented Programming | Designing anything that can fail | | [philosophy/failure-first](philosophy/failure-first.md) |
+| Package-Oriented Programming | A second project needs something you have already written | It is one project's business alone | [philosophy/package-oriented](philosophy/package-oriented.md) |
 | Every bug becomes one more test case | A bug is reported; building test fixtures | | [philosophy/every-bug-a-test](philosophy/every-bug-a-test.md) |
 | If you can't test it, fix it | A test seems to need something already live | | [philosophy/untestable-means-fix](philosophy/untestable-means-fix.md) |
 

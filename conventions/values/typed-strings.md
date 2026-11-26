@@ -22,7 +22,8 @@ interface](../../definitions/tagging-interface.md) (`TypedString`) on each is no
 abstraction](../design/no-unused-abstractions.md): "find implementations" gives a catalogue of every shaped value in
 the system.
 
-Cost and the escape hatch: [typed-strings-cost](typed-strings-cost.md), [trusted-path](trusted-path.md).
+Cost and the escape hatch: [typed-strings-cost](typed-strings-cost.md), [trusted-path](trusted-path.md). A typed string
+that a second project needs is a natural [package of its own](../../philosophy/package-oriented.md).
 
 ## When not to bother
 
