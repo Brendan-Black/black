@@ -21,7 +21,7 @@ the log entry, and internals (SQL, stack traces, IDs) stay out of the user's vie
 
 An error code is a [magic string](../values/magic-strings.md): give the codes an enum used by both the log and the
 error, whose string form is the code (`"E-9"`, [debug strings](../values/debug-strings.md)). Searching for "E-9" lands
-on the constant, and "find usages" on every place it is raised and logged.
+on the constant, and "find usages" on its throw site and its log line.
 
 > **A side note.** If unique messages are getting hard to write, the module is too big. Keep the scope tight, or split
 > it into pieces small enough to name their own failures.

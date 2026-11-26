@@ -12,6 +12,8 @@ Break it and every later reader has to work out whether the difference means any
 search has to cover both patterns.
 
 - **Match the surrounding code.** Naming, error handling, null handling, test structure, file layout.
+- **Established means dominant.** It is how most of the scope does it. One file doing something is a precedent to
+  weigh, not a convention to follow.
 - **Consistency is scoped.** The file first, then the module, then the codebase. A new module with no history gets
   this guide in full.
 - **Change a convention everywhere or nowhere.** If a local convention is harmful, change it as its own change, with

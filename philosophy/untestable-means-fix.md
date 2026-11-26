@@ -5,8 +5,7 @@ a third-party sandbox), the problem is the code, not the test.
 
 > "If I can't read it, it's wrong." - Linda Streeper (my mother, on my handwriting as a child)
 
-You have to ask yourself how you even got into this situation in the first place before you can even begin to consider
-if your logic in-situ is good.
+Before asking whether the logic is any good, ask how you got here in the first place.
 
 It usually happens when dependencies are welded in: a client constructed inside a function, a static singleton, a
 connection string read from a global. The fix is a [seam](../conventions/design/seams.md) and

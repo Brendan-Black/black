@@ -1,7 +1,8 @@
 # Don't chain interfaces that aren't definitional
 
-Don't bake one layer's concern into another layer's types. The usual way it happens is a [chained
-interface](../../definitions/chained-interface.md). Chain only when the child can't stand alone.
+Don't bind an interface into an inheritance tree it doesn't need (a [chained
+interface](../../definitions/chained-interface.md)): it bakes one layer's concern into another layer's types. Chain
+only when the child can't stand alone.
 
 `interface User extends CacheableObject` (with `getCacheKey()` narrowed to `UserId`) isn't wrong today; it paints you
 into a corner. A user is not *definitionally* cacheable. Caching is the cache layer's concern, and with it baked into
@@ -14,8 +15,9 @@ type User { username }               // a plain value type
 userCache: Cache<UserId, User>       // the cache knows about users; users know nothing of the cache
 ```
 
-This isn't [speculative generality](no-unused-abstractions.md): declining to chain builds nothing. In a legacy
-codebase, the best you can often do is an empty interface that unions the two types.
+This isn't [speculative generality](no-unused-abstractions.md): declining to chain builds nothing. Where an existing
+chain can't be unpicked, keep the two apart and join them in a third, empty interface for the code that needs both:
+`interface CacheableUser extends User, CacheableObject {}`.
 
 Chain where the extending interface makes no sense alone: `Eukaryote extends Cell` (a eukaryote with no cell is no
 eukaryote). When the relationship is definitional, chain. When it **is not**, take a second look.

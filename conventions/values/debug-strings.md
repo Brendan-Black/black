@@ -2,7 +2,8 @@
 
 A type's string form is **debug output for a developer**: what the debugger, a failed assertion, or a stray log line
 shows. Make it useful to that reader; don't parse it, persist it, compare against it, or depend on its format.
-A small, context-free value wrapper may use it as its canonical form.
+Code that needs the value asks for it by name (`value()`, `asString()`). A small, context-free value wrapper may use
+its string form as its canonical form.
 
 Implicit calls to it don't show up in "find usages", the same problem [magic strings](magic-strings.md) solves.
 

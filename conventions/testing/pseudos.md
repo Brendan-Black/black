@@ -5,7 +5,8 @@ is violated**. It records what it was asked, for the test to inspect.
 
 Its data may be made up, but it is shaped like the real thing (`SomeRecord([1, 2, 3], "John Smith")`). A stand-in that
 only satisfies the compiler (returning nulls, empty collections, or whatever makes the code run) is not a pseudo. It
-tests nothing but the type system.
+tests nothing but the type system. Nor is a mock from a mocking library: it answers whatever the test scripts, so it
+can't fail loudly on a contract it doesn't know, and it leads to asserting on calls rather than outcomes.
 
 A pseudo `HttpGateway` holds a map of canned responses by URI and a list of the requests it received:
 

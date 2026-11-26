@@ -26,7 +26,9 @@ a name, typos fail to compile, "find usages" finds every use, and a rename chang
 - **Prose.** Log messages, error messages, and UI copy are text for people. A value embedded in them, such as an error
   code, still counts.
 - **Test data.** `"John Smith"` in a fixture is data. Expected values that mirror a production constant should
-  reference it, or the test keeps passing after the production value changes.
+  reference it, or the test keeps passing after the production value changes. A value that is stored or crosses the
+  wire is the other way round: it is a contract with data and systems that already exist, so one test spells it out,
+  and changing the constant breaks that test.
 
 ## Two concepts, one spelling
 
@@ -37,11 +39,10 @@ build sees the spelling, not the concept.
 
 ## What the build checks
 
-The build fails on a string value repeated in a project's non-test code where a literal of it is **passed as an
-argument** (`get("status")`), or where a literal sits beside a constant that already names it. Values only assigned,
-returned, or matched are not reported by default; nor are messages, labels, values with no letter or with whitespace,
-generated code, and literals that sit together in one statement. The full definition, which each language implements,
-is in [magic-strings-check](../../reference/magic-strings-check.md).
+The build fails on a string value written twice in a project's non-test code. It can't read prose or tell two
+concepts apart, so it leaves out messages and text with whitespace, and it reports two concepts that share a spelling
+as one. What it counts is defined once, in [magic-strings-check](../../reference/magic-strings-check.md), and not
+repeated here.
 
 The settings (levels, whitespace, proximity) can change for a project or any part of it, down to a single module or
 package: code that predates the rule [comes first](../../philosophy/consistency.md). How is in each language's

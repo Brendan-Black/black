@@ -63,7 +63,8 @@ which is often enough.
 | Declare the least interface, keep the identity | Declaring a variable, a parameter, or a dependency | You need a concrete type's guarantee | [conventions/design/least-interface](conventions/design/least-interface.md) |
 | Don't chain interfaces that aren't definitional | One interface extends another | The child can't stand alone | [conventions/design/no-chained-interfaces](conventions/design/no-chained-interfaces.md) |
 | Closed, immutable, least-visible by default | Declaring a type, a field, or a member | Something needs it looser | [conventions/design/restrictive-defaults](conventions/design/restrictive-defaults.md) |
-| Pass dependencies in; don't reach for them | Code needs a collaborator | The dependency is genuinely optional | [conventions/design/constructor-injection](conventions/design/constructor-injection.md) |
+| Pass dependencies in; don't reach for them | Code needs a collaborator | You are the entry point, which builds everything | [conventions/design/constructor-injection](conventions/design/constructor-injection.md) |
+| Names say what; comments say why | Naming something; writing a comment | | [conventions/design/names-and-comments](conventions/design/names-and-comments.md) |
 
 ### Values
 
@@ -72,7 +73,7 @@ which is often enough.
 | Nulls don't cross boundaries you own | Writing a non-private signature; receiving a value that may be null | An announced nullable field; private helpers | [conventions/values/nulls](conventions/values/nulls.md) |
 | Name magic strings | Writing a string literal the code depends on | Used once; handled in one place | [conventions/values/magic-strings](conventions/values/magic-strings.md) |
 | Wrap typed strings | A string with a shape or an identity is passed around | It never leaves a function; you built it from a template | [conventions/values/typed-strings](conventions/values/typed-strings.md) |
-| Typed strings cost the check, not the wrapper | A typed string is on a hot path | Millions held in memory: store the raw form | [conventions/values/typed-strings-cost](conventions/values/typed-strings-cost.md) |
+| On a hot path, keep the wrapper and cheapen the check | A typed string is on a hot path | Millions held in memory: store the raw form | [conventions/values/typed-strings-cost](conventions/values/typed-strings-cost.md) |
 | Validate by default; skip only through a named `trusted` | Profiling says a validation check costs too much | | [conventions/values/trusted-path](conventions/values/trusted-path.md) |
 | A type's string form is debug output | Writing or calling a type's string form | Small, context-free value wrappers | [conventions/values/debug-strings](conventions/values/debug-strings.md) |
 
@@ -85,6 +86,9 @@ which is often enough.
 | Write error messages for the person debugging | Writing an error message | | [conventions/errors/messages-for-debuggers](conventions/errors/messages-for-debuggers.md) |
 | Errors the reader can't trace get a code | An error reaches someone without the source | The reader has the source: a unique message is enough | [conventions/errors/messages-for-callers](conventions/errors/messages-for-callers.md) |
 | Test the failure path | Testing code that calls something that can fail | | [conventions/errors/test-the-failure-path](conventions/errors/test-the-failure-path.md) |
+| Log an error once, where it stops | Writing a request handler, a job runner, or a thread's entry point | | [conventions/errors/where-errors-stop](conventions/errors/where-errors-stop.md) |
+| Retry only what is safe to repeat | Calling something that may fail for a moment | | [conventions/errors/retries](conventions/errors/retries.md) |
+| Log what someone will need to find out | Writing a log line | | [conventions/errors/logging](conventions/errors/logging.md) |
 
 ### Testing
 
