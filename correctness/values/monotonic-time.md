@@ -10,4 +10,4 @@ A monotonic source only counts forward, which is all elapsed time needs.
 
 Put it behind the same injected interface as the wall clock ([pass dependencies
 in](../../conventions/design/constructor-injection.md)), so a test can advance it without changing what the code
-measures ([self-contained](../testing/self-contained.md)).
+measures ([self-contained](../../conventions/testing/self-contained.md)).

@@ -18,7 +18,8 @@ A pseudo `HttpGateway` holds a map of canned responses by URI and a list of the 
 Assert on *what happened*, not *how*. A request that leaves your system is an outcome: the payment provider was asked
 to charge that card, whatever route your code took. Which of your own functions were called, in what order, how many
 times, is not, and assertions on it break in a refactor that changes no behaviour. Assert on the order of `received()`
-only when the order is part of the contract (authorise before capture).
+only when the order is part of the contract (authorise before capture). The general rule: [test what you promise, not
+how you did it](promises.md).
 
 A few smoke tests against the real services check that pseudos haven't drifted from them
-([self-contained](../../correctness/testing/self-contained.md)).
+([self-contained](self-contained.md)).

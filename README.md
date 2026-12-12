@@ -11,8 +11,8 @@ checks) and a `guide/` folder holding only what that language adds, at the same 
 ## Why it's split up
 
 So an AI can follow it without reading all of it. Only the index needs to be in context: every rule in one line, with
-when it applies, where it stops, and its file. Each file opens with the rule in one paragraph, which is usually
-enough. The rest is there for when the rule is contested.
+when it applies, where it stops, and its file, grouped by topic with a column marking the correctness rules. Each
+file opens with the rule in one paragraph, which is usually enough. The rest is there for when the rule is contested.
 
 ## Using it in a project
 
@@ -38,11 +38,13 @@ For Rust, the second import is `@~/github/rust/black-rust/guide/INDEX.md`.
 - The folder is the kind: `philosophy/` (flat), or `conventions/` and `correctness/`, which share the topic folders
   (`design/`, `values/`, `errors/`, `testing/`). Moving a rule between them changes its kind. `reference/` holds
   specifications, which aren't rules.
+- The index is by topic. A rule's row goes in its topic's table, with `correctness` in the Kind column if that is its
+  folder. A philosophy goes under the topic it frames, or under Philosophy if it frames the guide as a whole.
 - The first paragraph states the rule and where it usually stops, in plain sentences. Someone who reads only that
   paragraph should apply the rule correctly. No rule claims to have no exceptions: the guide informs
   [judgement](philosophy/judgement.md), and doesn't deal in absolutes.
 - Its index row says the same in three cells: the rule, *when* it comes into play, and *unless* (blank if the rule has
-  no usual stopping place).
+  no usual stopping place). A fourth, *kind*, is blank for a convention.
 - Detail, examples, and the case for the rule come after. A tool's full specification goes in `reference/` (like
   `reference/magic-strings-check.md`).
 - Language-neutral here: pseudocode or none. Code in a real language goes in that language's `guide/`.
