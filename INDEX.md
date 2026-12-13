@@ -20,7 +20,7 @@ which is often enough.
 |---|---|---|---|
 | Use your judgement; when you don't know, throw | A rule doesn't fit, two rules pull apart, or you can't tell | | [philosophy/judgement](philosophy/judgement.md) |
 | Follow the code you are in | Working in existing code | The local way breaks a correctness rule | [philosophy/consistency](philosophy/consistency.md) |
-| Package-Oriented Programming | A second project needs something you have already written | It is one project's business alone | [philosophy/package-oriented](philosophy/package-oriented.md) |
+| Package-Oriented Programming | You are about to write, or copy, something you have already written | It is one project's business alone; a copy buys performance you need | [philosophy/package-oriented](philosophy/package-oriented.md) |
 
 ## Design
 
