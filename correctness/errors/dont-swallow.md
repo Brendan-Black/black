@@ -12,9 +12,11 @@ A null can't say which it was: no such user, an invalid ID, or a database that w
 a name, so return it as an explicit type (`NotFoundUser`). Whether a case is a `NotFoundUser` or a throw, because
 nobody yet knows what to do with it, is [your call](../../philosophy/judgement.md).
 
-
 When you do wrap, add context and keep the cause: `OrderSyncError("syncing order 4471 to warehouse 7", cause)`.
 
 A designed fallback isn't a swallow, and it doesn't need a log line. If a picture can't be read and the icon is the
-intended answer, a comment saying so is enough. Logging every fallback makes noise, and then code to suppress the
+intended answer, saying so in the code is enough. Logging every fallback makes noise, and then code to suppress the
 noise. Log when someone needs to find out.
+
+Say it in one form throughout a project, so that one search finds every error dropped on purpose. Where the language's
+tools have a form that carries a reason, use that; otherwise a comment. The language's guide says which.

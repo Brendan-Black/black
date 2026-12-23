@@ -66,6 +66,7 @@ Framed by:
 |---|---|---|---|---|
 | Don't swallow errors | correctness | Writing a catch block | You can retry, fall back, or translate | [correctness/errors/dont-swallow](correctness/errors/dont-swallow.md) |
 | Leave nothing half-done | correctness | An operation changes more than one thing | It crosses services: make it safe to retry | [correctness/errors/nothing-half-done](correctness/errors/nothing-half-done.md) |
+| Don't destroy what you can't recreate | correctness | Deleting or overwriting something | Your own code made it, and can again | [correctness/errors/dont-destroy](correctness/errors/dont-destroy.md) |
 | Fail early, fail loudly | | Data enters; a value is constructed | | [conventions/errors/fail-early](conventions/errors/fail-early.md) |
 | Expected outcomes go in the return type | | A caller must handle an outcome | Callers don't branch on it | [conventions/errors/expected-failures](conventions/errors/expected-failures.md) |
 | Write error messages for the person debugging | | Writing an error message | | [conventions/errors/messages-for-debuggers](conventions/errors/messages-for-debuggers.md) |
@@ -89,6 +90,7 @@ Framed by:
 |---|---|---|---|---|
 | Tests are self-contained | | Writing a test | The code you are in makes one impractical; a labelled smoke test outside the merge gate | [conventions/testing/self-contained](conventions/testing/self-contained.md) |
 | A test can fail for a reason you care about | | Writing a test; reviewing one you inherited | It is a regression case from a real bug | [conventions/testing/substantive](conventions/testing/substantive.md) |
+| The expected answer comes from somewhere other than the code | | Writing an expected value | The answer is plain by hand | [conventions/testing/independent-answers](conventions/testing/independent-answers.md) |
 | Test what you promise, not how you did it | | Writing an assertion | Callers rely on it: an error code, a wire format | [conventions/testing/promises](conventions/testing/promises.md) |
 | Test each behaviour once, at the cheapest level that shows it | | Choosing where a test goes; adding a case | The behaviour only appears when the parts are put together | [conventions/testing/once](conventions/testing/once.md) |
 | The merge gate stays fast | | Adding a slow test; the suite has started to drag | The test catches what nothing cheaper can | [conventions/testing/fast-gate](conventions/testing/fast-gate.md) |

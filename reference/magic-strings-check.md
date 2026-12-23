@@ -13,6 +13,8 @@ It lists every place the value appears.
   `"orderId"` and nothing else: not `"orderid"`, and not `"orderIdList"`, which contains it.
 - **Values, not spellings.** Escapes are resolved first, so an escaped character matches the plain one, and a raw or
   multi-line string matches a plain literal with the same value.
+- **Byte strings count too**, in a language that has them. A byte string and a text string with the same characters are
+  different values: one can't stand where the other does.
 
 ## What is reported
 
@@ -26,8 +28,11 @@ Each literal is one of three kinds, which matter only to the exceptions below an
 | Definition | The value of a named constant, or an argument of an enum constant |
 | Elsewhere | Anything else: assignments, returns, comparisons, `case` and match arms, and a literal a value is built from (an optional's `some("hard")`, a variant, a record) |
 
-- **Constants alone aren't reported.** A value whose literals are all definitions is two names for two concepts that
-  share a spelling (`"metadata"` as a command and as a table name).
+- **Constants with different names aren't reported.** A value whose literals are all definitions, each under a name of
+  its own, is taken for two concepts that share a spelling (`"metadata"` as a command and as a table name).
+- **Constants with the same name and the same value are reported**, wherever in the project they are and whatever their
+  visibility: one concept, defined twice. Only a constant whose whole value is the string counts, and not one whose
+  name an interface or trait dictates. It has the elsewhere level, and no proximity excuses it.
 - **A literal beside a constant it could use is reported**, passed as an argument or not, and the report lists the
   constant among the places.
   - *Which constants count.* One whose whole value is the string (an entry in a table is no name for it), and which

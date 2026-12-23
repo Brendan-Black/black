@@ -10,4 +10,6 @@ code can't say: why it is this way, what was tried, what would break.
 - **A comment that repeats the code goes stale the first time the code changes.** `// increment the counter` says
   nothing; `// the provider counts from 1` saves someone an afternoon.
 - **Say where it came from.** A workaround links the bug it works around; a regression case says who found it ([every
-  bug becomes one more test case](../../philosophy/every-bug-a-test.md)).
+  bug becomes one more test case](../../philosophy/every-bug-a-test.md)). A number nobody could guess (a weight, a
+  limit, a timeout) says who chose it and how. "Measured" points to the measurement; if you don't know, say that
+  instead of something plausible.
