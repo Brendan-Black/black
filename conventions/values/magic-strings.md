@@ -37,6 +37,10 @@ A private `HOME` in each of sixteen files is the same string written sixteen tim
 one still compiles, and a rename still misses the rest. Define it once, in the module that owns the concept, visible
 to those who use it.
 
+Across the projects of one build it is less plain. If one of them already owns the concept and the others depend on it,
+use its constant. If none does, weigh a new dependency against a second copy; a fact many projects rely on earns an
+owner.
+
 ## Two concepts, one spelling
 
 Name each concept, even when the values match: `SAY_TEXT_FILE` and `ESPEAK_TEXT_FILE` are both `"-f"`. Don't merge
@@ -47,8 +51,9 @@ build sees the spelling, not the concept.
 ## What the build checks
 
 The build fails on a string value written twice in a project's non-test code, and on a constant defined twice with the
-same name and value. It can't read prose or tell two concepts apart, so it leaves out messages and text with whitespace,
-and it reports two concepts that share a spelling as one. What it counts is defined once, in
+same name and value; between the projects of one build, that is a warning. It can't read prose or tell two concepts
+apart, so it leaves out messages and text with whitespace, and it reports two concepts that share a spelling as one.
+What it counts is defined once, in
 [magic-strings-check](../../reference/magic-strings-check.md), and not repeated here.
 
 The settings (levels, whitespace, proximity) can change for a project or any part of it, down to a single module or

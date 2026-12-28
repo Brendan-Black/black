@@ -33,6 +33,10 @@ Each literal is one of three kinds, which matter only to the exceptions below an
 - **Constants with the same name and the same value are reported**, wherever in the project they are and whatever their
   visibility: one concept, defined twice. Only a constant whose whole value is the string counts, and not one whose
   name an interface or trait dictates. It has the elsewhere level, and no proximity excuses it.
+- **Constants with the same name and the same value in several projects of one build** are reported apart, as a warning.
+  Whether they are one concept is a grey area: sharing a constant takes a project that all its users depend on. The
+  report says whether one of the definitions is already public in a project that another of them depends on, which is
+  the cheapest fix. A tool that sees one project at a time leaves this out.
 - **A literal beside a constant it could use is reported**, passed as an argument or not, and the report lists the
   constant among the places.
   - *Which constants count.* One whose whole value is the string (an entry in a table is no name for it), and which
@@ -76,6 +80,8 @@ takes the most severe level and the narrowest proximity among them.
 - **The argument level and the elsewhere level.** Each is an error by default and can be lowered to a warning or
   turned off. A value has the argument level if any of its literals is an argument, and the elsewhere level if none
   is.
+- **The level across projects.** A warning by default; it can be raised to an error or turned off. A definition in a
+  part that turns it off isn't counted.
 - **Whitespace.** Whether values with whitespace count. They don't by default.
 - **Proximity.** How close together a value's literals may sit and go unreported. The default is none: a repeat is
   reported wherever it sits. A project can set it to a statement, a function, a file, a module, or the whole project,
