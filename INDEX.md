@@ -93,7 +93,7 @@ Framed by:
 | Rule | Kind | When | Unless | File |
 |---|---|---|---|---|
 | Tests are self-contained | | Writing a test | The code you are in makes one impractical; a labelled smoke test outside the merge gate | [conventions/testing/self-contained](conventions/testing/self-contained.md) |
-| A test can fail for a reason you care about | | Writing a test; reviewing one you inherited | It is a regression case from a real bug | [conventions/testing/substantive](conventions/testing/substantive.md) |
+| A test can fail for a reason you care about | | Writing a test; reviewing one you inherited; a test might skip | It is a regression case from a real bug | [conventions/testing/substantive](conventions/testing/substantive.md) |
 | The expected answer comes from somewhere other than the code | | Writing an expected value | The answer is plain by hand | [conventions/testing/independent-answers](conventions/testing/independent-answers.md) |
 | Test what you promise, not how you did it | | Writing an assertion | Callers rely on it: an error code, a wire format | [conventions/testing/promises](conventions/testing/promises.md) |
 | Test each behaviour once, at the cheapest level that shows it | | Choosing where a test goes; adding a case | The behaviour only appears when the parts are put together | [conventions/testing/once](conventions/testing/once.md) |
