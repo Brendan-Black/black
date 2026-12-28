@@ -44,8 +44,10 @@ Framed by:
 
 | Rule | Kind | When | Unless | File |
 |---|---|---|---|---|
-| No HTML, SQL, or shell from string forms or concatenation | correctness | Producing HTML, SQL, or a shell command | A fixed HTML template with every slot escaped | [correctness/values/no-markup-from-strings](correctness/values/no-markup-from-strings.md) |
-| No secrets or personal data in logs | correctness | Logging; writing an error message or a string form | | [correctness/values/secrets-in-logs](correctness/values/secrets-in-logs.md) |
+| No HTML, SQL, or shell from string forms or concatenation | correctness | Producing HTML, SQL, a shell command, or anything else another program parses | A fixed HTML template with every slot escaped | [correctness/values/no-markup-from-strings](correctness/values/no-markup-from-strings.md) |
+| No secrets or personal data in logs | correctness | Logging; writing an error message or a string form; passing a secret to a program | | [correctness/values/secrets-in-logs](correctness/values/secrets-in-logs.md) |
+| Everything from outside has a limit | correctness | Reading, collecting, looping over, or waiting for something someone else controls | The user's own input, on their own machine: only what keeps the program standing | [correctness/values/bound-input](correctness/values/bound-input.md) |
+| Compare the thing, not its name | correctness | Deciding whether two paths, names, or records are the same | Display; names one party hands out and never reuses | [correctness/values/compare-identity](correctness/values/compare-identity.md) |
 | Measure elapsed time with a monotonic clock | correctness | Measuring an age, a duration, or a timeout | The age must survive a restart or cross machines | [correctness/values/monotonic-time](correctness/values/monotonic-time.md) |
 | Nulls don't cross boundaries you own | | Writing a non-private signature; receiving a value that may be null | An announced nullable field; private helpers | [conventions/values/nulls](conventions/values/nulls.md) |
 | Name magic strings | | Writing a string literal the code depends on | Used once; handled in one place | [conventions/values/magic-strings](conventions/values/magic-strings.md) |
@@ -65,6 +67,8 @@ Framed by:
 | Rule | Kind | When | Unless | File |
 |---|---|---|---|---|
 | Don't swallow errors | correctness | Writing a catch block | You can retry, fall back, or translate | [correctness/errors/dont-swallow](correctness/errors/dont-swallow.md) |
+| An incomplete answer says so | correctness | Returning a result, a count, or "done" when part was skipped or failed | A sample or a page is what was asked for | [correctness/errors/incomplete-answers](correctness/errors/incomplete-answers.md) |
+| Look again at the moment you act | correctness | Acting on something read earlier that others can change | Nobody else can change it | [correctness/errors/look-again](correctness/errors/look-again.md) |
 | Leave nothing half-done | correctness | An operation changes more than one thing | It crosses services: make it safe to retry | [correctness/errors/nothing-half-done](correctness/errors/nothing-half-done.md) |
 | Don't destroy what you can't recreate | correctness | Deleting or overwriting something | Your own code made it, and can again | [correctness/errors/dont-destroy](correctness/errors/dont-destroy.md) |
 | Fail early, fail loudly | | Data enters; a value is constructed | | [conventions/errors/fail-early](conventions/errors/fail-early.md) |

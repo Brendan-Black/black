@@ -12,6 +12,8 @@ A null can't say which it was: no such user, an invalid ID, or a database that w
 a name, so return it as an explicit type (`NotFoundUser`). Whether a case is a `NotFoundUser` or a throw, because
 nobody yet knows what to do with it, is [your call](../../philosophy/judgement.md).
 
+What you tell the caller afterwards is the other half: [an incomplete answer says so](incomplete-answers.md).
+
 When you do wrap, add context and keep the cause: `OrderSyncError("syncing order 4471 to warehouse 7", cause)`.
 
 A designed fallback isn't a swallow, and it doesn't need a log line. If a picture can't be read and the icon is the

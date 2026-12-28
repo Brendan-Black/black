@@ -5,6 +5,10 @@ Before keeping a test, name the bug that would turn it red. If you can't, it tes
 gets deleted: it is cost with no return, and removing it is an improvement. In inherited code, whether you are sure
 enough of a test's purpose to delete it is [judgement](../../philosophy/judgement.md).
 
+Naming the bug is a claim; seeing it caught is proof. Where a miss would be expensive (security, money, lost data), put
+the bug in, watch the test go red, and take it out again. A test that runs random inputs, or stops the program at random
+moments, counts how often it reached the case it is there for, and fails if that is never.
+
 The usual tests that check nothing:
 
 - **Asserting a stand-in returned what the test told it to.** Script a lookup to return `42`, call through, assert

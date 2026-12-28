@@ -12,8 +12,10 @@ assistant, writes both in one sitting.
   changed, not that it was right. Work out the answer first, or check the recorded one against something else.
 - **Compare with the real thing where there is one.** An older implementation, another library, the program you are
   replacing. Feed both the same inputs, random ones included, and look at every difference.
-- **Otherwise, assert a property.** What was encoded decodes to itself; sorting keeps every element; after a crash at
-  any step, each file is either the old one or the new one.
+- **The real thing has bugs too.** Where you copied its mistake, the two agree, and the comparison is silent. Assert a
+  property beside it, first of all that nothing of the user's is lost.
+- **Where there is nothing to compare with, assert a property.** What was encoded decodes to itself; sorting keeps every
+  element; after a crash at any step, each file is either the old one or the new one.
 - **Say where a surprising value came from**, in a comment: the section of the standard, the version of the reference
   program.
 
